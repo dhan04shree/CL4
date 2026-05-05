@@ -1,0 +1,36 @@
+Mongo DB: Installation and Creation of database and Collection CRUD Document: Insert, Query,
+Update and Delete Document
+
+
+use studentDB
+show dbs
+db.createCollection("students")
+show collections
+
+db.students.insertOne({
+  name: "Alice",
+  age: 20,
+  marks: 85
+})
+
+db.students.insertMany([
+  { name: "Bob", age: 21, marks: 72 },
+  { name: "Charlie", age: 19, marks: 60 }
+])
+
+db.students.find()
+db.students.find({ marks: { $gt: 70 } })
+
+db.students.updateOne(
+  { name: "Alice" },
+  { $set: { marks: 90 } }
+)
+
+db.students.updateMany(
+  {},
+  { $set: { status: "active" } }
+)
+
+db.students.deleteOne({ name: "Bob" })
+
+db.students.deleteMany({ marks: { $lt: 60 } })
